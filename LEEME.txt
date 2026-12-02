@@ -1,0 +1,7 @@
+V15 - Si al abrir la app NO ves el banner verde 'V15 EJEMPLO LIMPIO', es el APK VIEJO, no este.
+1. Borra todo el repo menos .git
+2. Copia TODO esto dentro
+3. Commit > Push
+4. En GitHub web, abre app/src/main/assets/public/index.html y busca V15. Si no esta, el Push no subio.
+5. Actions > Build APK, espera a que termine el run NUEVO (mira la hora), descarga su Artifacts.
+6. Desinstala viejo, instala nuevo.
