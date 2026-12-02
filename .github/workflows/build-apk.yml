@@ -1,5 +1,5 @@
 name: Build APK
-on:
+"on":
   push:
     branches: [ main ]
   workflow_dispatch:
@@ -13,11 +13,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.2'
+      - name: Instalar Gradle 8.2
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -q gradle-8.2-bin.zip
+          echo "$PWD/gradle-8.2/bin" >> $GITHUB_PATH
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradle-8.2/bin/gradle assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
