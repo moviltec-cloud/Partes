@@ -4,17 +4,35 @@ android {
     namespace 'com.fatsur.partes'
     compileSdkVersion 34
     buildToolsVersion "34.0.0"
+
     defaultConfig {
         applicationId 'com.fatsur.partes'
         minSdkVersion 24
         targetSdkVersion 34
-        versionCode 15
-        versionName '15'
+        versionCode 16
+        versionName '16'
     }
+
+    signingConfigs {
+        release {
+            def keyPath = System.getenv("FATSUR_KEYSTORE_PATH")
+            if (keyPath != null) {
+                storeFile file(keyPath)
+                storePassword System.getenv("FATSUR_STORE_PASSWORD")
+                keyAlias System.getenv("FATSUR_KEY_ALIAS")
+                keyPassword System.getenv("FATSUR_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
         debug { minifyEnabled false }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
